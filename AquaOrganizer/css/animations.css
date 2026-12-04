@@ -1,0 +1,42 @@
+/**
+ * animations.css — Todas las animaciones.
+ * JavaScript solo agrega la clase; el movimiento se define aquí.
+ * Los tiempos de eliminación deben coincidir con las esperas de resolve() (game.js).
+ */
+/* Al levantar un producto */
+.product--ghost { animation: levantar 0.12s ease-out forwards; }
+
+@keyframes levantar {
+  to { transform: scale(1.12) rotate(-4deg); filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.35)); }
+}
+
+/* Al soltarlo: pequeño rebote */
+.product--drop { animation: caer 0.22s ease-out; }
+
+@keyframes caer {
+  0%   { transform: translateY(-10%); }
+  60%  { transform: scale(1.06, 0.92); transform-origin: bottom; }
+  100% { transform: none; }
+}
+
+/* Al formar un trío (0.35 s, igual que wait(350)) */
+.product--match { animation: eliminar 0.35s ease-in forwards; }
+
+@keyframes eliminar {
+  40%  { transform: scale(1.2); filter: brightness(1.7) drop-shadow(0 0 12px #fff); }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+/* Productos que llegan "desde atrás" */
+.product--appear { animation: aparecer 0.4s ease-out; }
+
+@keyframes aparecer {
+  from { transform: scale(0.5); filter: brightness(0.3); opacity: 0; }
+}
+
+.message { animation: aparecer 0.25s ease-out; }
+
+/* Respeta a quien pide menos movimiento en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  .product--drop, .product--appear, .message { animation: none; }
+}

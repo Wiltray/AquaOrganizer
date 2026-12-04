@@ -1,0 +1,197 @@
+/**
+ * game.css — Apariencia de los elementos del juego.
+ * Las posiciones en % se miden sobre la imagen de fondo.
+ */
+/* ---------- Tablero ----------
+   Capa que cubre todo el escenario */
+.board { position: absolute; inset: 0; }
+
+/* Un espacio de un estante. Si cambias su tamaño, ajusta renderBoard (shelves.js) */
+.slot {
+  position: absolute;
+  cursor: grab;
+  width: 5.4%;
+  height: 13%;
+  border-radius: 12px;
+}
+
+/* Espacio resaltado al arrastrar sobre él */
+.slot--target {
+  background: rgba(255, 255, 255, 0.18);
+  outline: 3px dashed #fff;
+}
+
+/* Imagen de producto, apoyada en la base del espacio */
+.product {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  cursor: grab;
+  touch-action: none; /* permite arrastrar en pantallas táctiles */
+}
+
+/* Producto original, atenuado mientras se arrastra */
+.product--origin { opacity: 0.3; }
+
+/* Copia que sigue al puntero */
+.product--ghost {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  cursor: grabbing;
+}
+
+/* ---------- Marcadores de tiempo y puntos ---------- */
+.hud {
+  position: absolute;
+  top: 2.5%;
+  height: 12.5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1cqw;
+  border: 0.3cqw solid #7cc4ff;
+  border-radius: 99px;
+  background: #1560c4;
+  color: #fff;
+  font-size: 2.6cqw;
+  font-weight: 700;
+}
+
+.hud span { display: grid; text-align: center; font-size: 1.4cqw; }
+.hud strong { font-size: 2.5cqw; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hud--timer { left: 42.5%; width: 21.3%; }
+.hud--score { left: 65%; width: 22.5%; }
+/* Últimos 15 segundos */
+.hud--warning { background: #d6334c; }
+
+/* Botón invisible sobre el botón de pausa dibujado en el fondo */
+.pause {
+  position: absolute;
+  left: 92.4%;
+  top: 2.3%;
+  width: 6.5%;
+  height: 11.5%;
+  border: 0;
+  border-radius: 1cqw;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* ---------- Paneles: nivel/meta y "Siguiente" ---------- */
+.panel {
+  position: absolute;
+  border: 0.35cqw solid #2f7fe0;
+  border-radius: 1.4cqw;
+  background: #f7fbff;
+  text-align: center;
+  font-size: 1.25cqw;
+  font-weight: 700;
+  overflow: hidden;
+}
+
+.panel h2 { background: #1560c4; color: #fff; font-size: 1.5cqw; padding: 0.2cqw; }
+.panel--goal { left: 1.1%; top: 47.5%; width: 16.7%; height: 15.8%; }
+.panel--next { left: 88.6%; top: 25%; width: 10.4%; height: 51%; }
+
+/* Barra de progreso */
+.progress {
+  width: 85%;
+  height: 1.1cqw;
+  margin: 0.15cqw auto;
+  border-radius: 99px;
+  background: #cfe0f5;
+  overflow: hidden;
+}
+
+.progress__bar { width: 0; height: 100%; background: #4cc33f; transition: width 0.3s; }
+
+/* Los tres productos siguientes */
+.next { display: grid; grid-template-rows: repeat(3, 1fr); height: 72%; padding: 0.5cqw; gap: 0.5cqw; }
+.next img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+
+/* ---------- Mensajes de la gotita ---------- */
+.message {
+  position: absolute;
+  z-index: 5;
+  left: 1.1%;
+  top: 47.5%;
+  width: 16.7%;
+  min-height: 15.8%;
+  display: grid;
+  place-items: center;
+  padding: 0.8cqw;
+  border: 0.35cqw solid #2f7fe0;
+  border-radius: 1.4cqw;
+  background: #fff;
+  text-align: center;
+  font-size: 1.3cqw;
+  font-weight: 700;
+  pointer-events: none;
+  white-space: pre-line; /* respeta el salto de línea entre puntos y consejo */
+}
+
+/* ---------- Ventanas de inicio, pausa, victoria y derrota ---------- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 40, 90, 0.65);
+}
+
+/* Tarjeta blanca central */
+.card {
+  width: 44%;
+  display: grid;
+  gap: 1.2cqw;
+  padding: 2.5cqw;
+  border: 0.5cqw solid #2f7fe0;
+  border-radius: 2cqw;
+  background: #fff;
+  text-align: center;
+}
+
+.card h1 { font-size: 2.8cqw; }
+.card p { font-size: 1.6cqw; white-space: pre-line; }
+
+/* Botones */
+.button {
+  padding: 0.8cqw;
+  border: 0;
+  border-radius: 99px;
+  background: #2f9e33;
+  color: #fff;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1.7cqw;
+  cursor: pointer;
+}
+
+.button--secondary { background: #1560c4; }
+
+/* ---------- Pantallas pequeñas (celulares) ----------
+   Se activa según el ancho del escenario, no el de la ventana.
+   Agranda textos para que se puedan leer. */
+@container (max-width: 950px) {
+  .hud span { font-size: 2cqw; }
+  .hud strong { font-size: 3cqw; }
+
+  .panel { font-size: 1.6cqw; }
+  .panel h2 { font-size: 1.8cqw; }
+  .panel--goal { height: 18%; }
+
+  /* El mensaje pasa arriba, sobre el título, para no tapar productos */
+  .message {
+    top: 2%;
+    width: 39%;
+    font-size: 2.1cqw;
+  }
+
+  .card { width: 72%; gap: 1.5cqw; }
+  .card h1 { font-size: 4cqw; }
+  .card p { font-size: 2.4cqw; }
+  .button { font-size: 2.6cqw; padding: 1.2cqw; }
+}
